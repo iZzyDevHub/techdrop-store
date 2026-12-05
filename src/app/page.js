@@ -1,8 +1,10 @@
+"use client";
 import {useState} from "react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 
 export default function Home() {
+  const [cartCount, setCartCount] = useState(0);
   const products = [
     { id: 1, name: "Studio Headphones", price: "149", category: "Audio" },
     { id: 2, name: "Mechanical Keyboard", price: "120", category: "Peripherals" },
@@ -12,7 +14,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#0b0d12] text-white">
-      <Navbar />
+      <Navbar cartCount={cartCount} />
       <main className="p-8">
         <h2 className="text-2xl font-semibold">Welcome to TechDrop</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
@@ -22,6 +24,7 @@ export default function Home() {
               name={product.name}
               price={product.price}
               category={product.category}
+              onAddToCart={() => setCartCount(cartCount + 1)}
             />
           ))}
         </div>
