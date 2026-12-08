@@ -2,6 +2,7 @@
 import {useState} from "react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
+import CartDrawer from "@/components/CartDrawer";
 
 export default function Home() {
   const [cart, setCart] = useState([]);
@@ -13,6 +14,10 @@ export default function Home() {
     { id: 3, name: "Wireless Gaming Mouse", price: "79", category: "Peripherals" },
     { id: 4, name: "4K USB-C Monitor", price: "349", category: "Displays" },
   ];
+
+  const removeFromCart = (indexToRemove) => {
+    setCart(cart.filter((_, index) => index !== indexToRemove));
+  };
 
   return (
     <div className="min-h-screen bg-[#0b0d12] text-white">
@@ -31,6 +36,14 @@ export default function Home() {
           ))}
         </div>
       </main>
+
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+        onRemoveItem={removeFromCart}
+      />
+
     </div>
   );
 }
