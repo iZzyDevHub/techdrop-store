@@ -4,9 +4,9 @@ export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem }) {
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
-      {/* Drawer Panel (wraps Header + Items + Footer) */}
+      
       <div className="w-full max-w-md bg-[#13161f] border-l border-white/10 p-6 flex flex-col justify-between text-white">
-        {/* 1. Header */}
+        
         <div className="flex justify-between items-center border-b border-white/10 pb-4">
           <h3 className="text-lg font-semibold">Your Cart ({cart.length})</h3>
           <button
@@ -17,7 +17,7 @@ export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem }) {
           </button>
         </div>
 
-        {/* 2. Items List */}
+        
         <div className="flex-1 overflow-y-auto py-4 space-y-4">
           {cart.length === 0 ? (
             <p className="text-gray-400 text-sm">Your cart is empty.</p>
@@ -44,7 +44,7 @@ export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem }) {
           )}
         </div>
 
-        {/* 3. Footer */}
+        
         <div className="border-t border-white/10 pt-4">
           <div className="flex justify-between text-lg font-bold mb-4">
             <span>Total</span>
