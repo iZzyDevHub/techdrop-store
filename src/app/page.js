@@ -64,7 +64,18 @@ export default function Home() {
         </div>
 
         {filteredProducts.length === 0 ? (
-          <p className="text-gray-400 mt-8">No products match your search.</p>
+         <div className="mt-8 space-y-3">
+            <p className="text-gray-400 mt-8">No products match your search.</p>
+            <button 
+            onClick={() => {
+              setSelectedCategory("All");
+              setSearchQuery("");
+            }}
+            className="bg-emerald-500 text-black font-semibold px-4 py-2 rounded-lg text-sm hover:bg-emerald-400 transition">
+              Clear Filters
+            </button>
+         </div>
+         
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
             {filteredProducts.map((product) => (
