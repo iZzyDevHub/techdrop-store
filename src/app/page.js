@@ -43,6 +43,11 @@ export default function Home() {
     <div className="min-h-screen bg-[#0b0d12] text-white">
       <Navbar cartCount={cart.length} onOpenCart={() => setIsCartOpen(true)} />
       <main className="p-8">
+        {orderSuccess && (
+          <div className="mb-6 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium">
+              Order placed! Thanks for shopping with TechDrop.
+          </div>
+        )}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <h2 className="text-2xl font-semibold">Welcome to TechDrop</h2>
           <input
