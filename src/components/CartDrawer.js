@@ -1,4 +1,4 @@
-export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem }) {
+export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem, onCheckout }) {
   if (!isOpen) return null;
   const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
 
@@ -50,7 +50,7 @@ export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem }) {
             <span>Total</span>
             <span className="text-emerald-400">${total}</span>
           </div>
-          <button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2.5 rounded-lg transition">
+          <button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2.5 rounded-lg transition" onClick={onCheckout} >
             Checkout
           </button>
         </div>
