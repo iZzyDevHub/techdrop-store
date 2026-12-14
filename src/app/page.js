@@ -9,6 +9,7 @@ export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [orderSuccess, setOrderSuccess] = useState(false);
 
   const products = [
     { id: 1, name: "Studio Headphones", price: "149", category: "Audio" },
@@ -31,6 +32,12 @@ export default function Home() {
   const removeFromCart = (indexToRemove) => {
     setCart(cart.filter((_, index) => index !== indexToRemove));
   };
+
+  const handleCheckout = () => {
+    setCart([]);
+    setIscartOpen(false);
+    setOrderSuccess(true);
+    setTimeout(() => setOrderSuccess(false), 4000);   }
 
   return (
     <div className="min-h-screen bg-[#0b0d12] text-white">
@@ -96,6 +103,7 @@ export default function Home() {
         onClose={() => setIsCartOpen(false)}
         cart={cart}
         onRemoveItem={removeFromCart}
+        onCheckout={handleCheckout}
       />
     </div>
   );
