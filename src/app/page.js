@@ -35,7 +35,7 @@ export default function Home() {
 
   const handleCheckout = () => {
     setCart([]);
-    setIscartOpen(false);
+    setIsCartOpen(false);
     setOrderSuccess(true);
     setTimeout(() => setOrderSuccess(false), 4000);   }
 
