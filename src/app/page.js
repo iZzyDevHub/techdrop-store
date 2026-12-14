@@ -32,7 +32,7 @@ export default function Home() {
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     if (sortBy === "low-to-high") return Number(a.price) - Number(b.price);
-    if(sortBy === "high-to-low") return Number(b.price) - number(a.price);
+    if(sortBy === "high-to-low") return Number(b.price) - Number(a.price);
     return 0;
   })
 
@@ -57,13 +57,24 @@ export default function Home() {
         )}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <h2 className="text-2xl font-semibold">Welcome to TechDrop</h2>
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-[#13161f] border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500 w-full md:w-64"
-          />
+            <div className="flex flex-col sm:flex-row gap-3">
+                  <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-[#13161f] border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500 w-full md:w-64"
+              />
+              <select 
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="bg-[#13161f] border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="low-to-high">Price: Low to High</option>
+                <option value="high-to-low">Price: High to Low</option>
+              </select>
+            </div>
         </div>
 
         <div className="flex flex-wrap gap-2 mt-6">
@@ -82,7 +93,7 @@ export default function Home() {
           ))}
         </div>
 
-        {filteredProducts.length === 0 ? (
+        {sortedProducts.length === 0 ? (
          <div className="mt-8 space-y-3">
             <p className="text-gray-400 mt-8">No products match your search.</p>
             <button 
@@ -97,7 +108,7 @@ export default function Home() {
          
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-            {filteredProducts.map((product) => (
+            {sortedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 name={product.name}
