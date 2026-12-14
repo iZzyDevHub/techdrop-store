@@ -10,6 +10,7 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [orderSuccess, setOrderSuccess] = useState(false);
+  const [sortBy, setSortBy] = useState("featured");
 
   const products = [
     { id: 1, name: "Studio Headphones", price: "149", category: "Audio" },
@@ -28,6 +29,12 @@ export default function Home() {
       .includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortBy === "low-to-high") return Number(a.price) - Number(b.price);
+    if(sortBy === "high-to-low") return Number(b.price) - number(a.price);
+    return 0;
+  })
 
   const removeFromCart = (indexToRemove) => {
     setCart(cart.filter((_, index) => index !== indexToRemove));
