@@ -51,6 +51,18 @@ export default function Home() {
     }
   };
 
+  const decreaseQuantity = (productId) => {
+    setCart(
+      cart
+        .map((item) =>
+          item.id === productId
+            ? {...item, quantity: item.quantity - 1}
+            : item
+          )
+          .filter((item) => item.quantity > 0)
+    );
+  };
+
   const removeFromCart = (indexToRemove) => {
     setCart(cart.filter((_, index) => index !== indexToRemove));
   };
