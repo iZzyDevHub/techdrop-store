@@ -1,6 +1,15 @@
-export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem, onCheckout }) {
+export default function CartDrawer({ 
+  isOpen, 
+  onClose, 
+  cart, 
+  onRemoveItem, 
+  onCheckout,
+  onAdd,
+  onDecrease,
+ }) {
+
   if (!isOpen) return null;
-  const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+  const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
@@ -32,6 +41,23 @@ export default function CartDrawer({ isOpen, onClose, cart, onRemoveItem, onChec
                   <p className="text-emerald-400 text-xs font-semibold">
                     ${item.price}
                   </p>
+
+                  <div className="flex items-center gap-2 mt-2">
+                    <button
+                      onClick={() => onDecrease(item.id)}
+                      className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-white font-bold"
+                    >
+                      -
+                    </button>
+                    <span className="text-sm font-medium px-1">{item.quantity}</span>
+                    <button
+                      onClick={() => onAdd(item)}
+                      className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-white font-bold"
+                    >
+                      +
+                    </button>
+                  </div>
+
                 </div>
                 <button
                   onClick={() => onRemoveItem(index)}

@@ -75,7 +75,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#0b0d12] text-white">
-      <Navbar cartCount={cart.length} onOpenCart={() => setIsCartOpen(true)} />
+      <Navbar 
+      cartCount={cart.reduce((total, item) => total + item.quantity, 0)}
+      onOpenCart={() => setIsCartOpen(true)} 
+      />
+
       <main className="p-8">
         {orderSuccess && (
           <div className="mb-6 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium">
@@ -141,7 +145,7 @@ export default function Home() {
                 name={product.name}
                 price={product.price}
                 category={product.category}
-                onAddToCart={() => setCart([...cart, product])}
+                onAddToCart={() => addToCart(product)}
               />
             ))}
           </div>
@@ -154,6 +158,8 @@ export default function Home() {
         cart={cart}
         onRemoveItem={removeFromCart}
         onCheckout={handleCheckout}
+        onAdd={addToCart}
+        onDecrease={decreaseQuantity}
       />
     </div>
   );
