@@ -145,6 +145,7 @@ export default function Home() {
                 name={product.name}
                 price={product.price}
                 category={product.category}
+                badge={product.badge}
                 onAddToCart={() => addToCart(product)}
               />
             ))}
