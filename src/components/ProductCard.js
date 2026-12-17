@@ -1,4 +1,4 @@
-export default function ProductCard({name, price, category, onAddToCart}) {
+export default function ProductCard({name, price, category, badge, onAddToCart}) {
     return (
         <div className="bg-[#13161f] border border-white/10 rounded-xl p-5">
             <h3 className="text-xs text-emerald-400 uppercase">{category}</h3>
