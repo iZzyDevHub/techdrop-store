@@ -20,8 +20,15 @@ export default function ProductCard({name, price, category, badge, onAddToCart})
             <h3 className="text-xs text-emerald-400 uppercase">{category}</h3>
             <h2 className="text-lg font-semibold mt-1">{name}</h2>
             <p className="text-grey-400 mt-2">${price}</p>
-            <button className="mt-4 w-fill bg-white/10 hover:bg-ermerald-500 hover:text-black text-white font-medium py-2 rounded-lg transition" onClick={onAddToCart}>
-                Add to Cart
+            <button 
+                onClick={handleAdd}
+                className={`w-full py-2 rounded-lg text-sm font-semibold transition ${
+                isAdded
+                ? "bg-emerald-500 text-black"
+                : "bg-white/10 text-white hover:bg-emerald-500 hover:text-black"
+            }`}
+            >
+                {isAdded ? "Added! ✓" : "Add to Cart"}        
             </button>
         </div>
     )
