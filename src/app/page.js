@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import {useState, useEffect} from "react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import CartDrawer from "@/components/CartDrawer";
