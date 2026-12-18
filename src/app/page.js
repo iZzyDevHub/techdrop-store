@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import {useState, useEffect} from "react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
@@ -12,6 +11,22 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [orderSuccess, setOrderSuccess] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const savedCart = localStorage.getItem("techdrop-cart");
+    if (savedCart) {
+      setCart(JSON.parse(savedCart));
+    }
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem("techdrop-cart", JSON.stringify(cart));
+    }
+
+  }, [cart, isLoaded]);
 
   const products = [
     { id: 1, name: "Studio Headphones", price: "149", category: "Audio", badge: "Best Seller" },
