@@ -1,4 +1,15 @@
+"use client";
+import { useState } from "react";
+
 export default function ProductCard({name, price, category, badge, onAddToCart}) {
+
+    const [isAdded, setIsAdded] = useState(false);
+    const handleAdd = () => {
+        onAddToCart();
+        setIsAdded(true);
+        setTimeout(() => setIsAdded(false), 1000);
+    };
+
     return (
         <div className="bg-[#13161f] border border-white/10 rounded-xl p-5">
             {badge && (
