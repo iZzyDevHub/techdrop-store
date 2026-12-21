@@ -11,6 +11,11 @@ export default function CartDrawer({
   if (!isOpen) return null;
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
 
+
+  const freeShippingGoal = 200;
+  const remaining = Math.max(freeShippingGoal - total, 0);
+  const progress = Math.min((total / freeShippingGoal) * 100, 100);
+
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
       
@@ -70,6 +75,20 @@ export default function CartDrawer({
           )}
         </div>
 
+        <div className="mb-4">
+          <p className="text-xs text-gray-300 mb-1.5">
+            {remaining === 0 
+              ? "🎉 You unlocked Free Shipping!"
+              : `Add $${remaining} more for Free Shipping`}
+          </p>
+          <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-emerald-500 transition-all duration-300"
+                style={{ width: `${progress}%`}}
+              />
+          </div>
+        </div>
+        
         
         <div className="border-t border-white/10 pt-4">
           <div className="flex justify-between text-lg font-bold mb-4">

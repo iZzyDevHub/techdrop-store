@@ -16,6 +16,7 @@ export default function Home() {
   useEffect(() => {
     const savedCart = localStorage.getItem("techdrop-cart");
     if (savedCart) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCart(JSON.parse(savedCart));
     }
     setIsLoaded(true);
