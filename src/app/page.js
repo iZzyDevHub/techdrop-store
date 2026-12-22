@@ -30,10 +30,10 @@ export default function Home() {
   }, [cart, isLoaded]);
 
   const products = [
-    { id: 1, name: "Studio Headphones", price: "149", category: "Audio", badge: "Best Seller" },
-    { id: 2, name: "Mechanical Keyboard", price: "120", category: "Peripherals", badge: "New" },
-    { id: 3, name: "Wireless Gaming Mouse", price: "79", category: "Peripherals" },
-    { id: 4, name: "4K USB-C Monitor", price: "349", category: "Displays", badge: "Low Stock" },
+    { id: 1, name: "Studio Headphones", price: "149", category: "Audio", badge: "Best Seller", stock: 5 },
+    { id: 2, name: "Mechanical Keyboard", price: "120", category: "Peripherals", badge: "New", stock: 3 },
+    { id: 3, name: "Wireless Gaming Mouse", price: "79", category: "Peripherals", stock: 0 },
+    { id: 4, name: "4K USB-C Monitor", price: "349", category: "Displays", badge: "Low Stock", stock: 2 },
   ];
 
   const categories = ["All", "Audio", "Peripherals", "Displays"];
