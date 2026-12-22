@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
 
-export default function ProductCard({name, price, category, badge, onAddToCart}) {
+export default function ProductCard({name, price, category, badge, stock, onAddToCart}) {
 
     const [isAdded, setIsAdded] = useState(false);
+    const isOutOfStock = stock === 0;
     const handleAdd = () => {
         onAddToCart();
         setIsAdded(true);
@@ -22,13 +23,16 @@ export default function ProductCard({name, price, category, badge, onAddToCart})
             <p className="text-grey-400 mt-2">${price}</p>
             <button 
                 onClick={handleAdd}
+                disabled={isOutOfStock}
                 className={`w-full py-2 rounded-lg text-sm font-semibold transition ${
-                isAdded
+                isOutOfStock
+                ? "bg-white/5 text-gray-500 cursor-not-allowed"
+                : isAdded
                 ? "bg-emerald-500 text-black"
                 : "bg-white/10 text-white hover:bg-emerald-500 hover:text-black"
             }`}
             >
-                {isAdded ? "Added! ✓" : "Add to Cart"}        
+                {isOutOfStock ? "Out of Stock" : isAdded ? "Added!" : "Add to Cart"}
             </button>
         </div>
     )

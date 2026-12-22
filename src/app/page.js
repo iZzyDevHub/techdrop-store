@@ -55,6 +55,10 @@ export default function Home() {
 
   const addToCart = (product) => {
     const existingItem = cart.find((item) => item.id === product.id);
+    const currentQty = existingItem ? existingItem.quantity : 0;
+
+    if (currentQty >= product.stock) return;
+
     if (existingItem) {
       setCart(
         cart.map((item) => 
@@ -163,6 +167,7 @@ export default function Home() {
                 price={product.price}
                 category={product.category}
                 badge={product.badge}
+                stock={product.stock}
                 onAddToCart={() => addToCart(product)}
               />
             ))}

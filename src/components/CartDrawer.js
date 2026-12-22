@@ -57,7 +57,12 @@ export default function CartDrawer({
                     <span className="text-sm font-medium px-1">{item.quantity}</span>
                     <button
                       onClick={() => onAdd(item)}
-                      className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-white font-bold"
+                      disabled={item.quantity >= item.stock}
+                      className={`w-7 h-7 rounded font-bold ${
+                                item.quantity >= item.stock
+                                  ? "bg-white/5 text-gray-500 cursor-not-allowed"
+                                  : "bg-white/10 hover:bg-white/20 text-white"
+                              }`}
                     >
                       +
                     </button>
