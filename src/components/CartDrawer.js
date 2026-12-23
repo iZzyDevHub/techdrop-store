@@ -12,6 +12,7 @@ export default function CartDrawer({
   const [promoInput, setPromoInput] = useState("");
   const [discountApplied, setDiscountApplied] = useState(false);
   const [promoError, setPromoError] = useState("");
+  const [receipt, setReceipt] = useState(null);
 
   if (!isOpen) return null;
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
@@ -26,6 +27,26 @@ export default function CartDrawer({
       setDiscountApplied(false);
       setPromoError("Invalid code. Try TECH10")
     }
+  };
+
+  const handleCheckoutClick = () => {
+    if (cart.length === 0) return;
+
+    const orderId = `#TD-${Math.floor(1000 + Math.random() * 9000)}`;
+    setReceipt({
+      orderId,
+      items: [...cart],
+      discount,
+      finalTotal,
+    });
+  };
+
+  const handleDone = () => {
+    setReceipt(null);
+    setPromoInput("");
+    setDiscountApplied(false);
+    setPromoError("");
+    onCheckout();
   };
 
   const freeShippingGoal = 200;
