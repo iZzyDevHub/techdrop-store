@@ -53,6 +53,45 @@ export default function CartDrawer({
   const remaining = Math.max(freeShippingGoal - total, 0);
   const progress = Math.min((total / freeShippingGoal) * 100, 100);
 
+
+  if (receipt){
+    return(
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="w-full max-w-sm bg-[#12161f] border border-white/10 rounded-xl p-6 text-white">
+          <h3 className="text-lg font-bold text-emerald-400 mb-1">Order Confirmed!</h3>
+          <p className="text-xs text-gray-400 mb-4">Order ID: {receipt.orderId}</p>
+
+          <div className="space-y-2 border-y border-white/10 py-3 mb-4 text-sm">
+            {receipt.items.map((item, i) => (
+              <div key={i} className="flex justify-between">
+                <span>{item.name} × {item.quantity}</span>
+                <span>${(Number(item.price) * item.quantity).toFixed(2)}</span> 
+              </div>
+            ))}
+          </div>
+
+          {receipt.discount > 0 && (
+            <div className="flex justify-between text-xs text-emerald-400 mb-2">
+              <span>Promo (TECH10)</span>
+              <span>-${receipt.discount.toFixed(2)}</span>
+            </div>
+          )}
+
+          <div className="flex justify-between font-bold text-base mb-5">
+            <span>Total Paid</span>
+            <span className="text-emerald-400">${receipt.finalTotal.toFixed(2)}</span>
+          </div>
+
+          <button
+            onClick={handleDone}
+            className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2 rounded-lg transition"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-end">
       
@@ -159,7 +198,7 @@ export default function CartDrawer({
             <span>Total</span>
             <span className="text-emerald-400">${finalTotal.toFixed(2)}</span>
           </div>
-          <button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2.5 rounded-lg transition" onClick={onCheckout} >
+          <button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2.5 rounded-lg transition" onClick={handleCheckoutClick} >
             Checkout
           </button>
         </div>
