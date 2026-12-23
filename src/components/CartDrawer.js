@@ -1,3 +1,4 @@
+import { useState } from "react";
 export default function CartDrawer({ 
   isOpen, 
   onClose, 
@@ -8,9 +9,24 @@ export default function CartDrawer({
   onDecrease,
  }) {
 
+  const [promoInput, setPromoInput] = useState("");
+  const [discountApplied, setDiscountApplied] = useState(false);
+  const [promoError, setPromoError] = useState("");
+
   if (!isOpen) return null;
   const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+  const discount = discountApplied ? total * 0.1 : 0;
+  const finalTotal = total - discount;
 
+  const handleApplyPromo = () => {
+    if (promoInput.trim().toUpperCase() === "TECH10"){
+      setDiscountApplied(true);
+      setPromoError("");
+    } else {
+      setDiscountApplied(false);
+      setPromoError("Invalid code. Try TECH10")
+    }
+  };
 
   const freeShippingGoal = 200;
   const remaining = Math.max(freeShippingGoal - total, 0);
