@@ -109,12 +109,34 @@ export default function CartDrawer({
               />
           </div>
         </div>
+
+        <div className="mb-4">
+          <div className="flex gap-2">
+            <input 
+              type="text"
+              placeholder="Promo code (TECH10)"
+              value={promoInput}
+              onChange={(e) => setPromoInput(e.target.value)}
+              className="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+            />
+            <button 
+              onClick={handleApplyPromo}
+              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500 hover:text-black text-sm font-medium transition"
+            >
+              Apply  
+            </button> 
+          </div>
+          {promoError && <p className="text-xs text-red-400 mt-1">{promoError}</p>}
+          {discountApplied && (
+            <p className="text-xs text-emerald-400 mt-1">10% discount applied! (-${discount.toFixed(2)})</p>
+          )}
+        </div>
         
         
         <div className="border-t border-white/10 pt-4">
           <div className="flex justify-between text-lg font-bold mb-4">
             <span>Total</span>
-            <span className="text-emerald-400">${total}</span>
+            <span className="text-emerald-400">${finalTotal.toFixed(2)}</span>
           </div>
           <button className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-semibold py-2.5 rounded-lg transition" onClick={onCheckout} >
             Checkout
