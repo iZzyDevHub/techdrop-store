@@ -7,6 +7,7 @@ export default function CartDrawer({
   onCheckout,
   onAdd,
   onDecrease,
+  onClearCart,
  }) {
 
   const [promoInput, setPromoInput] = useState("");
@@ -47,6 +48,13 @@ export default function CartDrawer({
     setDiscountApplied(false);
     setPromoError("");
     onCheckout();
+  };
+
+  const handleClear = () => {
+    setPromoInput("");
+    setDiscountApplied(false);
+    setPromoError("");
+    onClearCart();
   };
 
   const freeShippingGoal = 200;
@@ -99,6 +107,16 @@ export default function CartDrawer({
         
         <div className="flex justify-between items-center border-b border-white/10 pb-4">
           <h3 className="text-lg font-semibold">Your Cart ({cart.length})</h3>
+          <div className="flex items-center gap-3">
+              {cart.length > 0 && (
+                <button 
+                  onClick={handleClear}
+                  className="text-xs text-red-400 hover:text-red-300 transition"
+                >
+                  Clear
+                </button>  
+              )}
+          </div>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-white text-xl transition"

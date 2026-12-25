@@ -94,6 +94,8 @@ export default function Home() {
     setOrderSuccess(true);
     setTimeout(() => setOrderSuccess(false), 4000);   }
 
+  const clearCart = () => setCart([]);
+
   return (
     <div className="min-h-screen bg-[#0b0d12] text-white">
       <Navbar 
@@ -183,6 +185,7 @@ export default function Home() {
         onCheckout={handleCheckout}
         onAdd={addToCart}
         onDecrease={decreaseQuantity}
+        onClearCart={clearCart}
       />
     </div>
   );
