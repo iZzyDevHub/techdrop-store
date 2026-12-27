@@ -12,12 +12,17 @@ export default function Home() {
   const [orderSuccess, setOrderSuccess] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
   const [isLoaded, setIsLoaded] = useState(false);
+  const [wishlist, setWishlist] = useState([]);
 
   useEffect(() => {
     const savedCart = localStorage.getItem("techdrop-cart");
+    const savedWishlist = localStorage.getItem("techdrop-wishlist");
     if (savedCart) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCart(JSON.parse(savedCart));
+    }
+    if (savedWishlist) {
+      setWishlist(JSON.parse(savedWishlist));
     }
     setIsLoaded(true);
   }, []);
@@ -25,9 +30,9 @@ export default function Home() {
   useEffect(() => {
     if (isLoaded) {
       localStorage.setItem("techdrop-cart", JSON.stringify(cart));
+      localStorage.setItem("techdrop-wishlist", JSON.stringify(wishlist));
     }
-
-  }, [cart, isLoaded]);
+  }, [cart, wishlist, isLoaded]);
 
   const products = [
     { id: 1, name: "Studio Headphones", price: "149", category: "Audio", badge: "Best Seller", stock: 5 },
@@ -37,6 +42,14 @@ export default function Home() {
   ];
 
   const categories = ["All", "Audio", "Peripherals", "Displays"];
+
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) =>
+      prev.includes(productId)
+      ? prev.filter((id) => id !== productId)
+      : [...prev, productId]
+    );
+  };
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
@@ -170,6 +183,8 @@ export default function Home() {
                 category={product.category}
                 badge={product.badge}
                 stock={product.stock}
+                isWishlisted={wishlist.includes(product.id)}
+                onToggleWishlist={() => toggleWishlist(product.id)}
                 onAddToCart={() => addToCart(product)}
               />
             ))}
