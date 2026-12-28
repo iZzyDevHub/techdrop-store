@@ -41,7 +41,7 @@ export default function Home() {
     { id: 4, name: "4K USB-C Monitor", price: "349", category: "Displays", badge: "Low Stock", stock: 2 },
   ];
 
-  const categories = ["All", "Audio", "Peripherals", "Displays"];
+  const categories = ["All", "Audio", "Peripherals", "Displays", "Wishlist"];
 
   const toggleWishlist = (productId) => {
     setWishlist((prev) =>
@@ -53,7 +53,11 @@ export default function Home() {
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      selectedCategory === "All" || product.category === selectedCategory;
+      selectedCategory === "All" || 
+      (selectedCategory === "Wishlist"
+        ? wishlist.includes(product.id)
+        : product.category === selectedCategory
+      );
     const matchesSearch = product.name
       .toLowerCase()
       .includes(searchQuery.toLowerCase());

@@ -6,10 +6,12 @@ export default function Navbar({ cartCount, onOpenCart, wishlistCount }) {
       <div className="flex items-center gap-6 text-sm text-gray-300">
         <a href="#" className="hover:text-white transition">Shop</a>
           <div className="flex items-center gap-4">
+           
+          {wishlistCount > 0 && (
             <span className="text-sm text-gray-300">
               Wishlist ({wishlistCount})
             </span>
-            
+          )}
             <button className="bg-emerald-500 text-black font-semibold px-4 py-1.5 rounded-lg" onClick={onOpenCart}>
               Cart ({cartCount})
             </button>
