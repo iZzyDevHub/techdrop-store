@@ -113,6 +113,7 @@ export default function Home() {
     <div className="min-h-screen bg-[#0b0d12] text-white">
       <Navbar 
       cartCount={cart.reduce((total, item) => total + item.quantity, 0)}
+      wishlistCount = {wishlist.length}
       onOpenCart={() => setIsCartOpen(true)} 
       />
 
