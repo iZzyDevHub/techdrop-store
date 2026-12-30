@@ -119,6 +119,7 @@ export default function Home() {
       cartCount={cart.reduce((total, item) => total + item.quantity, 0)}
       wishlistCount = {wishlist.length}
       onOpenCart={() => setIsCartOpen(true)} 
+      onOpenWishlist={() => setSelectedCategory("Wishlist")}
       />
 
       <main className="p-8">
